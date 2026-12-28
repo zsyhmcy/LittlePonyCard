@@ -12,6 +12,7 @@
 | `styles/` | 公共样式与各页面样式 |
 | `data/` | 卡号、名称、图像路径与单卡价格 |
 | `assets/cards/FX03/` | 原始正反面图鉴及配套 JSON |
+| `assets/thumbs/` | 图鉴、库存和翻牌用的缩略图，正面按卡号命名，背面按稀有度命名 |
 | `assets/images/` | 横竖屏背景和备用插画 |
 | `assets/audio/` | 循环音乐和音效 |
 | `assets/pack/` | 卡包贴图及本地文件模式使用的内嵌贴图 |
@@ -21,7 +22,8 @@
 - 抽卡包型与稀有卡展示规则在 `scripts/game.js`。
 - 初始余额、每包价格及存档读写在 `scripts/storage.js`，金额以分为单位。
 - `data/prices.js` 记录 2026 年 12 月 27 日的零售价格快照。游戏使用每个卡号的 `cents` 值计算回收款和库存总价。
-- 卡包正反面 WebP 更新后，需同步更新 `assets/pack/offline-textures.js` 中按正面、背面顺序排列的两份数据。静态站点直接使用 WebP。
+- 卡包正反面 WebP 更新后，需同步更新 `assets/pack/offline-textures.js` 中按正面、背面顺序排列的两份数据，以及静态站点使用的 `*-web.webp` 贴图。
+- 新增卡图时，同步添加最长边约 404 像素的 WebP 缩略图，如 `FX03-AR-005.webp` 和 `AR-back.webp`。大图预览会在缩略图基础上加载原图。
 
 ## 存档与检查
 

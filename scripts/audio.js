@@ -1,7 +1,12 @@
 const gameAudio = (() => {
   const audioRoot = new URL('../assets/audio/', document.currentScript.src).href;
   const toggle = document.querySelector('.sound-toggle');
-  const music = new Audio(audioRoot + 'clouds.wav');
+  const music = new Audio(audioRoot + 'clouds.mp3');
+  music.preload = 'none';
+  music.addEventListener('error', () => {
+    music.src = audioRoot + 'clouds.wav';
+    playMusic();
+  }, { once: true });
   music.loop = true;
   const effects = document.querySelector('.game') ? {
     open: new Audio(audioRoot + 'open.wav'),

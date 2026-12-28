@@ -1,4 +1,5 @@
 function showInventory() {
+  imageObserver.disconnect();
   const rows = document.createDocumentFragment();
   const quantities = holdings();
   updateWallet(quantities);

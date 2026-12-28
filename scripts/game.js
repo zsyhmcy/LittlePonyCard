@@ -42,11 +42,14 @@ function showResult(packs, featuredSlots) {
       tile.dataset.effect = featuredSlots.has(index * 3 + slot) ? effects[card.rarity] : 'silk';
       const delay = packs.length === 1 ? slot * 165 : index * 64 + slot * 35;
       tile.style.setProperty('--delay', `${delay}ms`);
-      tile.style.setProperty('--back', `url("${catalog[card.rarity].back}")`);
+      tile.style.setProperty('--back', `url("${catalog[card.rarity].backThumb}")`);
       tile.setAttribute('aria-label', `${card.name} ${card.id}`);
       tile.title = `${card.name} ${card.id}`;
       const image = document.createElement('img');
-      image.src = card.front;
+      image.src = card.thumb;
+      image.decoding = 'async';
+      image.fetchPriority = index < 2 ? 'high' : 'auto';
+      image.addEventListener('error', () => { image.src = card.front; }, { once: true });
       image.alt = card.name;
       const label = document.createElement('span');
       label.textContent = card.rarity;
@@ -80,7 +83,7 @@ function highlightCard() {
   }
   const portrait = document.createElement('div');
   portrait.className = 'portrait';
-  portrait.style.setProperty('--front', `url("${card.front}")`);
+  showArtwork(portrait, '--front', card.thumb, card.front);
   const title = document.createElement('strong');
   title.id = 'featured-title';
   title.textContent = `${card.rarity} · ${card.name}`;
@@ -126,10 +129,14 @@ function playOpening(packs, featuredSlots) {
   for (const button of drawButtons) button.disabled = true;
   document.querySelector('.stage').classList.add('opening');
   result.replaceChildren();
-  if (reducedMotion.matches) {
-    showResult(packs, featuredSlots);
-  } else {
-    openingTimers.push(setTimeout(() => showResult(packs, featuredSlots), 260));
+  showResult(packs, featuredSlots);
+  // 首张稀有卡在翻牌期间预取，优先让本轮缩略图完成加载。
+  if (featuredCards.length) {
+    const preview = new Image();
+    preview.fetchPriority = 'low';
+    preview.src = featuredCards[0].front;
+  }
+  if (!reducedMotion.matches) {
     // 十连抽按翻牌节奏点缀几声，避免 30 张卡同时发声。
     const beats = single ? [460, 625, 790] : [460, 652, 844, 1036];
     for (const delay of beats) {

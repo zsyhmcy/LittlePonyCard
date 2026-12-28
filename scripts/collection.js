@@ -5,6 +5,20 @@ const search = document.querySelector('.card-search input');
 const filters = document.querySelector('.filters');
 let selectedTier = '';
 const viewer = document.querySelector('.viewer');
+
+// 列表在独立滚动容器内，只提前加载附近的卡图。
+const imageObserver = new IntersectionObserver(entries => {
+  const viewport = grid.getBoundingClientRect();
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    const image = entry.target;
+    const bounds = entry.boundingClientRect;
+    image.fetchPriority = bounds.top < viewport.bottom && bounds.bottom > viewport.top ? 'high' : 'low';
+    image.src = image.dataset.thumb;
+    imageObserver.unobserve(image);
+  }
+}, { root: grid, rootMargin: '240px 0px' });
+
 function normalizeSearch(text) {
   return text.normalize('NFKC').toLowerCase().replace(/[\s_\-]/g, '');
 }
@@ -18,9 +32,12 @@ function createCardTile(card, quantity) {
   const art = document.createElement('div');
   art.className = quantity > 1 ? 'art stacked' : 'art';
   const image = document.createElement('img');
-  image.src = card.front;
+  image.dataset.thumb = card.thumb;
+  image.dataset.full = card.front;
   image.alt = '';
-  image.loading = 'lazy';
+  image.decoding = 'async';
+  image.addEventListener('error', () => { image.src = image.dataset.full; }, { once: true });
+  imageObserver.observe(image);
   art.append(image);
   if (quantity) {
     const badge = document.createElement('b');
@@ -90,8 +107,9 @@ function openViewer(card, quantity) {
   viewer.querySelector('h2').textContent = `${card.name} · ${card.id}${count}`;
   const preview = viewer.querySelector('.card');
   preview.dataset.rarity = card.rarity;
-  preview.style.setProperty('--front', `url("${card.front}")`);
-  preview.style.setProperty('--back', `url("${catalog[card.rarity].back}")`);
+  showArtwork(preview, '--front', card.thumb, card.front);
+  const tier = catalog[card.rarity];
+  showArtwork(preview, '--back', tier.backThumb, tier.back);
   viewer.showModal();
 }
 

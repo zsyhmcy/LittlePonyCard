@@ -132,7 +132,7 @@ function createMesh() {
 // 静态站点直接使用 WebP。file:// 下 WebGL 需要内嵌贴图。
 async function getPackTextures() {
   if (location.protocol !== 'file:') {
-    return ['../assets/pack/fx03-pack.webp', '../assets/pack/fx03-back.webp'];
+    return ['../assets/pack/fx03-pack-web.webp', '../assets/pack/fx03-back-web.webp'];
   }
   await new Promise((resolve, reject) => {
     const script = document.createElement('script');
@@ -163,8 +163,10 @@ async function showPouch() {
   const textures = await getPackTextures();
   const [front, back] = await Promise.all(textures.map(loadTexture));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const showcase = document.querySelector('.showcase');
   let frame;
   function render(time) {
+    if (document.hidden || showcase.open) return;
     const phase = (time % 5000) / 5000;
     const turn = Math.max(0, 2 * phase - 1);
     const rotation = (1 - Math.cos(turn * Math.PI)) / 2;
@@ -189,6 +191,8 @@ async function showPouch() {
   pouch.hidden = false;
   new ResizeObserver(resize).observe(pouch);
   reduced.addEventListener('change', resize);
+  document.addEventListener('visibilitychange', resize);
+  new MutationObserver(resize).observe(showcase, { attributes: true, attributeFilter: ['open'] });
   pouch.addEventListener('webglcontextlost', () => {
     cancelAnimationFrame(frame);
     pouch.hidden = true;

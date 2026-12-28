@@ -212,12 +212,12 @@
 }
 
 .cover {
-  --print: url("../assets/pack/fx03-pack.webp");
+  --print: url("../assets/pack/fx03-pack-web.webp");
   transform: translateZ(calc(var(--depth) / 2));
 }
 
 .reverse {
-  --print: url("../assets/pack/fx03-back.webp");
+  --print: url("../assets/pack/fx03-back-web.webp");
   transform: rotateY(180deg) translateZ(calc(var(--depth) / 2));
 }
 
@@ -358,6 +358,7 @@
   border-radius: 20px;
   box-shadow: 0 8px 28px #47287566;
   animation: reveal 5s ease-out both;
+  animation-delay: 260ms;
   perspective: 850px;
 }
 
@@ -376,7 +377,7 @@
   overflow: hidden;
   border-radius: 6px;
   background: #e3daff;
-  animation: deal .4s cubic-bezier(.2,.72,.3,1) var(--delay) both;
+  animation: deal .4s cubic-bezier(.2,.72,.3,1) calc(var(--delay) + 260ms) both;
   box-shadow: 0 1px 4px #43266230;
 }
 
@@ -390,13 +391,13 @@
 .result li div::before {
   z-index: 1;
   background: var(--back) center / cover;
-  animation: turn-over .4s steps(1) var(--delay) both;
+  animation: turn-over .4s steps(1) calc(var(--delay) + 260ms) both;
 }
 
 .result li div::after {
   background: linear-gradient(120deg, transparent 35%, var(--glint, #ffffff80) 50%, transparent 65%);
   background-size: 260% 100%;
-  animation: foil .85s ease-out calc(var(--delay) + .24s) both;
+  animation: foil .85s ease-out calc(var(--delay) + .5s) both;
 }
 
 @keyframes deal {
@@ -754,7 +755,7 @@
   .pack, .pouch, .wrapper::after { animation: none; }
   .wrapper::after { content: none; }
   .pill, .counter { transition: none; }
-  .result ol { animation-name: fade; }
+  .result ol { animation-name: fade; animation-delay: 0s; }
 }
 
 @keyframes fade {
