@@ -1,0 +1,107 @@
+{
+  "code": "FX03",
+  "series": "小马宝莉·友谊永恒卡·繁星包第3弹",
+  "matching": "按 rarity 匹配，◇AR 与 AR 分开。同一稀有度共用一张背面图。",
+  "backs": [
+    {
+      "rarity": "SE",
+      "back": "SE_背面.webp",
+      "card_count": 8,
+      "source_card_id": "FX03-SE-001",
+      "listing_url": "https://www.ebay.com/itm/227662824842",
+      "width": 1140,
+      "height": 1600,
+      "sha256": "526f93d36d91f495b27599582af7974f4f278ce499469b011dae430883ed6bc9"
+    },
+    {
+      "rarity": "◇AR",
+      "back": "◇AR_背面.webp",
+      "card_count": 13,
+      "source_card_id": "FX03-◇AR-005",
+      "listing_url": "https://www.ebay.com/itm/900178582556",
+      "width": 878,
+      "height": 1232,
+      "sha256": "546514e02317708644c09bc665292788c6018fb35a6999b1df15a33e18db46e3"
+    },
+    {
+      "rarity": "BP",
+      "back": "BP_背面.webp",
+      "card_count": 8,
+      "source_card_id": "FX03-BP-008",
+      "listing_url": "https://www.ebay.com/itm/407233980339",
+      "width": 1000,
+      "height": 1000,
+      "sha256": "781df18a5a5313c08578ca40afc669999173fb6ef998b57f04aa42dc09ab91cc"
+    },
+    {
+      "rarity": "OR",
+      "back": "OR_背面.webp",
+      "card_count": 8,
+      "source_card_id": "FX03-OR-005",
+      "listing_url": "https://www.ebay.com/itm/366900730692",
+      "width": 900,
+      "height": 1200,
+      "sha256": "05b3257fb2a28f78f622a1c2d50f8b0d247a936ac2487450963c2ed2a9fc8aef"
+    },
+    {
+      "rarity": "AR",
+      "back": "AR_背面.webp",
+      "card_count": 9,
+      "source_card_id": "FX03-AR-005",
+      "listing_url": "https://www.ebay.com/itm/366900730186",
+      "width": 900,
+      "height": 1200,
+      "sha256": "9f4e54a6653e8f73b443ccaf9653d72af906f3d93f8636347b37121a0869b9c7"
+    },
+    {
+      "rarity": "USR",
+      "back": "USR_背面.webp",
+      "card_count": 16,
+      "source_card_id": "FX03-USR-008",
+      "listing_url": "https://www.ebay.com/itm/407280342635",
+      "width": 1000,
+      "height": 1000,
+      "sha256": "57084f541d04abd46672dd38ac68018bf4226a8b694d72aa9a4370f84079ac12"
+    },
+    {
+      "rarity": "UR",
+      "back": "UR_背面.webp",
+      "card_count": 18,
+      "source_card_id": "FX03-UR-015",
+      "listing_url": "https://www.ebay.com/itm/168655481692",
+      "width": 1600,
+      "height": 1600,
+      "sha256": "2624786babf973b6ca993580356acdeb660205ff2ff9074ab5dc7c38cba002a8"
+    },
+    {
+      "rarity": "SCR",
+      "back": "SCR_背面.webp",
+      "card_count": 18,
+      "source_card_id": "FX03-SCR-004",
+      "listing_url": "https://www.ebay.com/itm/147731009994",
+      "width": 1068,
+      "height": 1118,
+      "sha256": "6d2adec32feadf8ebe9101403c5be32298a0cb1c6ba5e3581980c061a406abcd"
+    },
+    {
+      "rarity": "SSR",
+      "back": "SSR_背面.webp",
+      "card_count": 20,
+      "source_card_id": "FX03-SSR-019",
+      "listing_url": "https://www.ebay.com/itm/147731574114",
+      "width": 1200,
+      "height": 1260,
+      "sha256": "d48d817b139313a13ab0a70f220f4a9b65e5e10e383931a8e4866413bddc41eb"
+    },
+    {
+      "rarity": "MTR",
+      "back": "MTR_背面.webp",
+      "card_count": 26,
+      "source_card_id": "FX03-MTR-025",
+      "listing_url": "https://www.ebay.com/itm/147731077976",
+      "width": 1192,
+      "height": 1600,
+      "sha256": "f3a81571dd426de97b221ff2932f7392c097b58a0e35391a86267b76f6bf9c50"
+    }
+  ]
+}
