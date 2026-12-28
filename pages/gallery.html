@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>繁星包第 3 弹 · 图鉴</title>
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/collection.css">
+  <script src="../data/catalog.js" defer></script>
+  <script src="../scripts/cards.js" defer></script>
+  <script src="../scripts/audio.js" defer></script>
+  <script src="../scripts/collection.js" defer></script>
+</head>
+<body>
+  <main class="inventory panel">
+    <header>
+      <h1>繁星包第 3 弹图鉴</h1>
+      <div class="page-actions">
+        <button type="button" class="sound-toggle" aria-label="游戏声音" aria-pressed="true" title="关闭声音">♪</button>
+        <a href="game.html">返回游戏</a>
+      </div>
+    </header>
+    <div class="card-search" role="search">
+      <input type="search" aria-label="搜索图鉴" placeholder="搜索卡名、卡号或稀有度" autocomplete="off" spellcheck="false">
+      <button type="button" aria-label="清空搜索" hidden>×</button>
+      <output aria-live="polite"></output>
+    </div>
+    <div class="filters" role="group" aria-label="按稀有度筛选"></div>
+    <p class="empty-message" hidden></p>
+    <ul id="gallery" class="collection-grid"></ul>
+  </main>
+  <dialog class="viewer" aria-labelledby="card-title">
+    <header>
+      <h2 id="card-title"></h2>
+      <form method="dialog">
+        <button class="close" aria-label="关闭预览" autofocus>×</button>
+      </form>
+    </header>
+    <div class="viewport">
+      <div class="card" role="img" aria-labelledby="card-title">
+        <div class="face front"></div>
+        <div class="face back"></div>
+      </div>
+    </div>
+    <footer>
+      <span>拖动旋转卡牌</span>
+      <button type="button" class="reset">回到正面</button>
+    </footer>
+  </dialog>
+</body>
+</html>

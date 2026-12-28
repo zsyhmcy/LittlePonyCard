@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>抽卡系统 · 抽卡</title>
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/game.css">
+  <script src="../data/catalog.js" defer></script>
+  <script src="../data/prices.js" defer></script>
+  <script src="../scripts/cards.js" defer></script>
+  <script src="../scripts/storage.js" defer></script>
+  <script src="../scripts/audio.js" defer></script>
+  <script src="../scripts/game.js" defer></script>
+  <script src="../scripts/pack.js" defer></script>
+</head>
+<body>
+  <main class="game">
+    <div class="wallet">余额 <strong id="balance">¥10,000.00</strong></div>
+    <div class="stats">
+      <a class="counter" href="records.html">
+        <strong>抽卡记录</strong>
+        <div class="counts"></div>
+      </a>
+      <section class="spending" aria-label="开包统计" aria-live="polite">
+        <div>已开包数 <b id="pack-count">0 包</b></div>
+        <div>累计花费 <b id="total-cost">0 元</b></div>
+        <div>卡牌总价 <b id="card-value">¥0.00</b></div>
+      </section>
+    </div>
+    <nav class="collection-links" aria-label="卡牌收藏">
+      <a class="pill inventory-link" href="inventory.html">库存</a>
+      <a class="pill gallery-link" href="gallery.html">图鉴</a>
+      <button type="button" class="sound-toggle" aria-label="游戏声音" aria-pressed="true" title="关闭声音">♪</button>
+    </nav>
+    <div class="stage">
+      <div class="pack-display" role="img" aria-label="小马宝莉繁星包第 3 弹">
+        <canvas class="pouch" hidden></canvas>
+        <div class="pack">
+          <div class="wrapper cover"></div>
+          <div class="wrapper reverse"></div>
+          <div class="edge left"></div>
+          <div class="edge right"></div>
+          <div class="edge top"></div>
+          <div class="edge bottom"></div>
+        </div>
+      </div>
+      <div class="result" role="status" aria-live="polite" aria-atomic="true"></div>
+      <div class="actions">
+        <button class="pill single" type="button" data-draw="1">单抽！<small>1 包 · 3 张</small></button>
+        <button class="pill ten" type="button" data-draw="10">十连抽！<small>10 包 · 30 张</small></button>
+      </div>
+      <p class="funds-note" role="status" hidden></p>
+    </div>
+    <dialog class="showcase" aria-labelledby="featured-title">
+      <div class="featured-card"></div>
+      <button type="button" autofocus></button>
+    </dialog>
+  </main>
+</body>
+</html>

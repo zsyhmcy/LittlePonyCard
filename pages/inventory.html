@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>库存</title>
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/collection.css">
+  <script src="../data/catalog.js" defer></script>
+  <script src="../data/prices.js" defer></script>
+  <script src="../scripts/cards.js" defer></script>
+  <script src="../scripts/storage.js" defer></script>
+  <script src="../scripts/audio.js" defer></script>
+  <script src="../scripts/collection.js" defer></script>
+  <script src="../scripts/inventory.js" defer></script>
+</head>
+<body>
+  <main class="inventory panel">
+    <header>
+      <h1>库存</h1>
+      <div class="page-actions">
+        <button type="button" class="sound-toggle" aria-label="游戏声音" aria-pressed="true" title="关闭声音">♪</button>
+        <a href="game.html">返回游戏</a>
+      </div>
+    </header>
+    <div class="inventory-balance">
+      <span>余额 <b id="balance"></b></span>
+      <span>卡牌总价 <b id="card-value"></b></span>
+    </div>
+    <div class="card-search" role="search">
+      <input type="search" aria-label="搜索库存" placeholder="搜索卡名、卡号或稀有度" autocomplete="off" spellcheck="false">
+      <button type="button" aria-label="清空搜索" hidden>×</button>
+      <output aria-live="polite"></output>
+    </div>
+    <p class="empty-message" hidden></p>
+    <ul id="inventory" class="collection-grid"></ul>
+  </main>
+  <dialog class="panel recycle-dialog" aria-labelledby="recycle-title">
+    <form id="recycle-form">
+      <h2 id="recycle-title">回收卡牌</h2>
+      <p id="recycle-card"></p>
+      <div class="recycle-quantity">
+        <label for="recycle-count">回收张数</label>
+        <input id="recycle-count" type="number" inputmode="numeric" min="1" step="1" required value="1">
+        <button type="button" id="recycle-all">全部</button>
+      </div>
+      <p class="recycle-total">回收所得 <output id="recycle-total" aria-live="polite"></output></p>
+      <div class="recycle-actions">
+        <button type="button" id="cancel-recycle" autofocus>取消</button>
+        <button type="submit" id="confirm-recycle">确认回收</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="viewer" aria-labelledby="card-title">
+    <header>
+      <h2 id="card-title"></h2>
+      <form method="dialog">
+        <button class="close" aria-label="关闭预览" autofocus>×</button>
+      </form>
+    </header>
+    <div class="viewport">
+      <div class="card" role="img" aria-labelledby="card-title">
+        <div class="face front"></div>
+        <div class="face back"></div>
+      </div>
+    </div>
+    <footer>
+      <span>拖动旋转卡牌</span>
+      <button type="button" class="reset">回到正面</button>
+    </footer>
+  </dialog>
+</body>
+</html>
